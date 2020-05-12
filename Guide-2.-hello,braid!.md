@@ -1,9 +1,17 @@
 
 
-#### gateway
+## gateway
+```shell
+# 拉取网关服务 源码地址https://github.com/pojol/braid-gateway
+$ docker pull braidgo/gateway
+
+$ docker run -d  -p 21202:1202/tcp -p 6060:6060/tcp braidgo/gateway:latest \
+    -consul http://172.17.0.1:8900 \
+    -jaeger http://172.17.0.1:14268/api/traces
+```
 
 
-#### hello_service
+## hello_service
 > 初始化工程
 ```shell
 $ make braid_hello
@@ -134,7 +142,7 @@ $ docker run -d -p 1401:14222/tcp hello:latest \
     -jaeger http://172.17.0.1:14268/api/traces
 ```
 
-#### Client
+## Client
 ```shell
 # 模拟一次客户端请求
 curl -H "Content-Type:application/json" -H "Data_Type:msg" -X POST --data '{"Msg":"hello"}' http://127.0.0.1:21202/v1/hello/sayhi
