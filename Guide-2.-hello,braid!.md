@@ -50,6 +50,61 @@ ENTRYPOINT ./hello_linux $0 $@
 > main.go
 ```go
 
+var (
+	help bool
+
+	consulAddr string
+	jaegerAddr string
+)
+
+func initFlag() {
+	flag.BoolVar(&help, "h", false, "this help")
+
+	flag.StringVar(&consulAddr, "consul", "http://127.0.0.1:8900", "set consul address")
+	flag.StringVar(&jaegerAddr, "jaeger", "http://127.0.0.1:9411/api/v2/spans", "set jaeger address")
+}
+
+func main() {
+
+	initFlag()
+
+	flag.Parse()
+	if help {
+		flag.Usage()
+		return
+	}
+
+	composeFile, err := ioutil.ReadFile("braid_compose.yml")
+	if err != nil {
+		fmt.Println(err)
+	}
+
+	conf := &braid.ComposeConf{}
+	err = yaml.Unmarshal([]byte(composeFile), conf)
+	if err != nil {
+		log.Fatalln(err)
+	}
+
+	err = braid.Compose(*conf, braid.DependConf{
+		Consul: consulAddr,
+		Jaeger: jaegerAddr,
+	})
+	if err != nil {
+		log.Fatalln(err)
+	}
+
+	braid.Regist("hello", func(ctx context.Context, in []byte) (out []byte, err error) {
+
+		return out, err
+	})
+	braid.Run()
+
+	ch := make(chan os.Signal)
+	signal.Notify(ch, syscall.SIGTERM, syscall.SIGINT)
+	<-ch
+
+	braid.Close()
+}
 ```
 ```shell
 # 编译进程
