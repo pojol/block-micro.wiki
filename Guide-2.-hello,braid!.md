@@ -93,11 +93,25 @@ func main() {
 		log.Fatalln(err)
 	}
 
-	braid.Regist("hello", func(ctx context.Context, in []byte) (out []byte, err error) {
+	braid.Regist("sayhi", func(ctx context.Context, in []byte) (out []byte, err error) {
+		req := request{}
+		res := result{
+			Msg: "braid!",
+		}
+		err = json.Unmarshal(in, &req)
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(req.Msg)
+
+		out, err = json.Marshal(&res)
+		if err != nil {
+			return nil, err
+		}
 
 		return out, err
 	})
-	braid.Run()
+        braid.Run()
 
 	ch := make(chan os.Signal)
 	signal.Notify(ch, syscall.SIGTERM, syscall.SIGINT)
@@ -121,7 +135,8 @@ $ docker run -d -p 1401:14222/tcp hello:latest \
 
 #### Client
 ```shell
-curl -H "Content-Type:application/json" -H "Data_Type:msg" -X POST --data '{"Msg":"hello"}' http://192.168.50.138:21202/v1/hello/sayhi
+# 模拟一次客户端请求
+curl -H "Content-Type:application/json" -H "Data_Type:msg" -X POST --data '{"Msg":"hello"}' http://127.0.0.1:21202/v1/hello/sayhi
 
 # {"Msg":"braid!"}
 ```
