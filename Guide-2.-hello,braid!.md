@@ -118,3 +118,10 @@ $ docker run -d -p 1401:14222/tcp hello:latest \
     -consul http://172.17.0.1:8900 \
     -jaeger http://172.17.0.1:14268/api/traces
 ```
+
+#### Client
+```shell
+curl -H "Content-Type:application/json" -H "Data_Type:msg" -X POST --data '{"Msg":"hello"}' http://192.168.50.138:21202/v1/hello/sayhi
+
+# {"Msg":"braid!"}
+```
