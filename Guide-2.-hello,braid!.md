@@ -10,7 +10,7 @@ $ cd braid_hello
 $ vim main.go 
 $ go get github.com/pojol/braid
 ```
-> add compose file
+> add compose file `braid_compose.yml`
 ```yaml
 name : hello
 mode : debug
@@ -28,7 +28,7 @@ config :
 
     register_listen_port : 14222
 ```
-> add Dockerfile
+> add Dockerfile `Dockerfile`
 ```Dockerfile
 
 FROM alpine
