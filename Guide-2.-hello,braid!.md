@@ -28,8 +28,8 @@ tracing : true
 install :
     - logger
     - election
-    - register
     - tracer
+    - register
 
 config :
     logger_path : /var/log/hello
@@ -149,3 +149,6 @@ curl -H "Content-Type:application/json" -H "Data_Type:msg" -X POST --data '{"Msg
 
 # {"Msg":"braid!"}
 ```
+
+> tracing
+[![image.png](https://i.postimg.cc/HncWcXnk/image.png)](https://postimg.cc/wRzYntDC)
