@@ -4,6 +4,7 @@
 
 
 #### hello_service
+> 初始化工程
 ```shell
 $ make braid_hello
 $ cd braid_hello
