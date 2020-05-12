@@ -131,7 +131,7 @@ func main() {
 ```
 ```shell
 # 编译进程
-$ CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o braid_linux /Users/pojol/work/gohome/src/braid-hello/main.go
+$ CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o braid_linux /helloPath/main.go
 
 # 编译 docker
 $ docker build -t hello .
