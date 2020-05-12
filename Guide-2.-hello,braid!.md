@@ -1,6 +1,6 @@
 
-
 ## gateway
+> 中间加一层网关，否则直接req/res没有参考意义
 ```shell
 # 拉取网关服务 源码地址https://github.com/pojol/braid-gateway
 $ docker pull braidgo/gateway
