@@ -19,37 +19,18 @@ $ cd braid_hello
 $ vim main.go 
 $ go get github.com/pojol/braid
 ```
-> add compose file `braid_compose.yml`
-```yaml
-name : hello
-mode : debug
-tracing : true
 
-install :
-    - logger
-    - election
-    - tracer
-    - register
-
-config :
-    logger_path : /var/log/hello
-    logger_suffex : .sys
-
-    register_listen_port : 14222
-```
 > add Dockerfile `Dockerfile`
 ```Dockerfile
 
 FROM alpine
 
 COPY ./hello_linux /tmp/app/
-COPY ./braid_compose.yml /tmp/app/
 
 WORKDIR /tmp/app
 
 ENV SERVICE_TAGS=braid,hello
-ENV SERVICE_14222_NAME=gateway
-
+ENV SERVICE_14222_NAME=hello
 
 EXPOSE 14222
 
@@ -83,26 +64,16 @@ func main() {
 		return
 	}
 
-	composeFile, err := ioutil.ReadFile("braid_compose.yml")
-	if err != nil {
-		fmt.Println(err)
-	}
+	log.New("/var/log/hello").Init()
+	elec := election.New(NodeName, consulAddr)
+	elec.Init()
+	elec.Run()
 
-	conf := &braid.ComposeConf{}
-	err = yaml.Unmarshal([]byte(composeFile), conf)
-	if err != nil {
-		log.Fatalln(err)
-	}
+	tr := tracer.New(NodeName, jaegerAddr)
+	tr.Init()
 
-	err = braid.Compose(*conf, braid.DependConf{
-		Consul: consulAddr,
-		Jaeger: jaegerAddr,
-	})
-	if err != nil {
-		log.Fatalln(err)
-	}
-
-	braid.Regist("sayhi", func(ctx context.Context, in []byte) (out []byte, err error) {
+	reg := register.New(NodeName, register.WithListen(":14222"), register.WithTracing())
+	reg.Regist("sayhi", func(ctx context.Context, in []byte) (out []byte, err error) {
 		req := request{}
 		res := result{
 			Msg: "braid!",
@@ -120,13 +91,14 @@ func main() {
 
 		return out, err
 	})
-        braid.Run()
+        reg.Run()
 
 	ch := make(chan os.Signal)
 	signal.Notify(ch, syscall.SIGTERM, syscall.SIGINT)
 	<-ch
 
-	braid.Close()
+	elec.Close()
+	reg.Close()
 }
 ```
 ```shell
