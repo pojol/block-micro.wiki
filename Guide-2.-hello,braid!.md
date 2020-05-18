@@ -64,7 +64,16 @@ func main() {
 		return
 	}
 
-	log.New("/var/log/hello").Init()
+	log.New(log.Config{
+		Mode:   log.DebugMode,
+		Path:   "/var/log/hello",
+		Suffex: ".log",
+	}, log.WithSys(log.Config{
+		Mode:   log.DebugMode,
+		Path:   "/var/log/hello",
+		Suffex: ".sys",
+	}))
+
 	elec := election.New(NodeName, consulAddr)
 	elec.Init()
 	elec.Run()
