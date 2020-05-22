@@ -81,7 +81,7 @@ func (rs *routeServer) Routing(ctx context.Context, req *bproto.RouteReq) (*bpro
 			return nil, err
 		}
 
-		log.Debugf("recv%v\n", creq.Msg)
+		log.Debugf("recv %s", creq.Msg)
 		cres.Msg = "braid!"
 
 		res.ResBody, err = json.Marshal(cres)
