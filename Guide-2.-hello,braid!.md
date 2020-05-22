@@ -45,6 +45,9 @@ var (
 
 	consulAddr string
 	jaegerAddr string
+
+	// NodeName 节点名
+	NodeName = "hello"
 )
 
 func initFlag() {
@@ -52,6 +55,44 @@ func initFlag() {
 
 	flag.StringVar(&consulAddr, "consul", "http://127.0.0.1:8900", "set consul address")
 	flag.StringVar(&jaegerAddr, "jaeger", "http://127.0.0.1:9411/api/v2/spans", "set jaeger address")
+}
+
+type routeServer struct {
+	bproto.ListenServer
+}
+
+type request struct {
+	Msg string
+}
+type result struct {
+	Msg string
+}
+
+// Routing 消息路由
+func (rs *routeServer) Routing(ctx context.Context, req *bproto.RouteReq) (*bproto.RouteRes, error) {
+	res := new(bproto.RouteRes)
+	creq := &request{}
+	cres := &result{}
+
+	fmt.Println(req.Nod, req.Service)
+
+	if req.Service == "sayhi" {
+
+		err := json.Unmarshal(req.ReqBody, creq)
+		if err != nil {
+			return nil, err
+		}
+
+		log.Debugf("recv%v\n", creq.Msg)
+		cres.Msg = "braid!"
+
+		res.ResBody, err = json.Marshal(cres)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	return res, nil
 }
 
 func main() {
@@ -64,7 +105,7 @@ func main() {
 		return
 	}
 
-	log.New(log.Config{
+	l := log.New(log.Config{
 		Mode:   log.DebugMode,
 		Path:   "/var/log/hello",
 		Suffex: ".log",
@@ -73,42 +114,30 @@ func main() {
 		Path:   "/var/log/hello",
 		Suffex: ".sys",
 	}))
+	defer l.Close()
 
-	elec := election.New(NodeName, consulAddr)
-	elec.Init()
+	elec, err := election.New(NodeName, consulAddr)
+	if err != nil {
+		log.Fatalf(err.Error())
+	}
 	elec.Run()
 
 	tr := tracer.New(NodeName, jaegerAddr)
 	tr.Init()
 
-	reg := register.New(NodeName, register.WithListen(":14222"), register.WithTracing())
-	reg.Regist("sayhi", func(ctx context.Context, in []byte) (out []byte, err error) {
-		req := request{}
-		res := result{
-			Msg: "braid!",
-		}
-		err = json.Unmarshal(in, &req)
-		if err != nil {
-			return nil, err
-		}
-		fmt.Println(req.Msg)
+	s := server.New(NodeName, server.WithListen(":14222"), server.WithTracing())
+	bproto.RegisterListenServer(server.Get(), &routeServer{})
 
-		out, err = json.Marshal(&res)
-		if err != nil {
-			return nil, err
-		}
-
-		return out, err
-	})
-        reg.Run()
+	s.Run()
 
 	ch := make(chan os.Signal)
 	signal.Notify(ch, syscall.SIGTERM, syscall.SIGINT)
 	<-ch
 
 	elec.Close()
-	reg.Close()
+	s.Close()
 }
+
 ```
 ```shell
 # 编译进程
