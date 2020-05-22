@@ -74,8 +74,6 @@ func (rs *routeServer) Routing(ctx context.Context, req *bproto.RouteReq) (*bpro
 	creq := &request{}
 	cres := &result{}
 
-	fmt.Println(req.Nod, req.Service)
-
 	if req.Service == "sayhi" {
 
 		err := json.Unmarshal(req.ReqBody, creq)
