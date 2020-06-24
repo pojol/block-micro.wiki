@@ -1,1 +1,1 @@
-## 基于Kubernetes 的快速开始 
+## 基于Kubernetes部署的快速开始
