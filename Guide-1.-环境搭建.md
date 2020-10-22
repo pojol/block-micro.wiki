@@ -12,7 +12,7 @@ $ docker pull consul:1.6.2
 # 这里为了方便测试所以只启动单个server，正式环境请按需求正确部署。
 $ docker run \
    -d \
-   -p 8900:8900 \
+   -p 8500:8500 \
    --name=consul_s_1 \
    consul agent -server -ui -node=s_1 -bootstrap-expect=1 -client=0.0.0.0
 ```
