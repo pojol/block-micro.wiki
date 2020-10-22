@@ -6,7 +6,7 @@ $ make hello_braid
 $ cd hello_braid
 $ vim main.go `:wq`
 $ go mod init hello_braid
-$ go get github.com/pojol/braid@v1.1.13
+$ go get github.com/pojol/braid@v1.2.2
 ```
 
 > 添加 `Dockerfile`
@@ -29,104 +29,52 @@ ENTRYPOINT ./hello_braid $0 $@
 ```
 > main.go
 ```go
-
-var (
-	help bool
-
-	consulAddr string
-	jaegerAddr string
-
-	// NodeName 节点名
-	NodeName = "hello"
-)
-
-func initFlag() {
-	flag.BoolVar(&help, "h", false, "this help")
-
-	flag.StringVar(&consulAddr, "consul", "http://127.0.0.1:8900", "set consul address")
-	flag.StringVar(&jaegerAddr, "jaeger", "http://127.0.0.1:9411/api/v2/spans", "set jaeger address")
-}
-
-type routeServer struct {
-	bproto.ListenServer
-}
-
-type request struct {
-	Msg string
-}
-type result struct {
-	Msg string
-}
-
-// Routing 消息路由
-func (rs *routeServer) Routing(ctx context.Context, req *bproto.RouteReq) (*bproto.RouteRes, error) {
-	res := new(bproto.RouteRes)
-	creq := &request{}
-	cres := &result{}
-
-	if req.Service == "sayhi" {
-
-		err := json.Unmarshal(req.ReqBody, creq)
-		if err != nil {
-			return nil, err
-		}
-
-		log.Debugf("recv %s", creq.Msg)
-		cres.Msg = "braid!"
-
-		res.ResBody, err = json.Marshal(cres)
-		if err != nil {
-			return nil, err
-		}
-	}
-
-	return res, nil
-}
-
 func main() {
 
-	initFlag()
+	b, _ := braid.New(
+		"hello",
+		mailboxnsq.WithLookupAddr([]string{"172.17.0.1:4161"}),
+		mailboxnsq.WithNsqdAddr([]string{"172.17.0.1:4150"}))
 
-	flag.Parse()
-	if help {
-		flag.Usage()
-		return
-	}
+	b.RegistPlugin(
+		braid.Discover(
+			discoverconsul.Name,
+			discoverconsul.WithConsulAddr("http://172.17.0.1:8500")),
+		braid.Balancer(balancerswrr.Name),
+		braid.GRPCClient(grpcclient.Name),
+		braid.Elector(
+			electorconsul.Name,
+			electorconsul.WithConsulAddr("http://172.17.0.1:8500"),
+		),
+		braid.LinkCache(linkerredis.Name, linkerredis.WithRedisAddr("redis://172.17.0.1:6379/0")),
+		braid.JaegerTracing(tracer.WithHTTP("http://172.17.0.1:14268/api/traces"), tracer.WithProbabilistic(0.01)))
 
-	l := log.New(log.Config{
-		Mode:   log.DebugMode,
-		Path:   "/var/log/hello",
-		Suffex: ".log",
-	}, log.WithSys(log.Config{
-		Mode:   log.DebugMode,
-		Path:   "/var/log/hello",
-		Suffex: ".sys",
-	}))
-	defer l.Close()
+	b.Run()
+	defer b.Close()
 
-	elec, err := election.New(NodeName, consulAddr)
+	e := echo.New()
+	e.POST("/gate/hello", func(ctx echo.Context) error {
+		ctx.Blob(http.StatusOK, "text/plain; charset=utf-8", []byte("braid"))
+		return nil
+	})
+
+	err := e.Start(":14222")
 	if err != nil {
-		log.Fatalf(err.Error())
+		log.Fatalf("start echo err %s", err.Error())
 	}
-	elec.Run()
-
-	tr := tracer.New(NodeName, jaegerAddr)
-	tr.Init()
-
-	s := server.New(NodeName, server.WithListen(":14222"), server.WithTracing())
-	bproto.RegisterListenServer(server.Get(), &routeServer{})
-
-	s.Run()
 
 	ch := make(chan os.Signal)
-	signal.Notify(ch, syscall.SIGTERM, syscall.SIGINT)
+	signal.Notify(ch, syscall.SIGTERM)
 	<-ch
 
-	elec.Close()
-	s.Close()
+	if err := e.Shutdown(context.TODO()); err != nil {
+		panic(err)
+	}
+
 }
 
 ```
+
 ```shell
 # 编译进程
 $ CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o braid_linux /helloPath/main.go
