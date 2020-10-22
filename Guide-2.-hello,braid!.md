@@ -1,10 +1,12 @@
 ## hello_service
-> 初始化工程
+> 初始化工程 `go version go1.13.3 darwin/amd64`
+
 ```shell
-$ make braid_hello
-$ cd braid_hello
-$ vim main.go 
-$ go get github.com/pojol/braid
+$ make hello_braid
+$ cd hello_braid
+$ vim main.go `:wq`
+$ go mod init hello_braid
+$ go get github.com/pojol/braid@v1.1.13
 ```
 
 > add Dockerfile `Dockerfile`
