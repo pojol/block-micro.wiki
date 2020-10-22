@@ -33,9 +33,11 @@ $ docker run -d \
      consul://172.17.0.1:8900
 ```
 
+### NSQ
+> `可选` nsq服务于braid中 mailbox.clusterPub & mailbox.clusterSub ,它主要用于跨进程的消息发布和订阅。
 
 ### Jaeger
-> `（可选`braid默认实现的Tracer依赖jaegertracing，如果需要在运行时打开tracer则需要进行安装。
+> `可选`braid默认实现的Tracer依赖jaegertracing，如果需要在运行时打开tracer则需要进行安装。
 
 ```shell
 $ docker pull jaegertracing/all-in-one:1.17.1
@@ -52,7 +54,7 @@ $ docker run --rm -d \
 ```
 
 ### Sankey
-> `（可选` sankey chart是braid提供的一种查看链路情况的web服务，它可以用来实时观察在集群中各个节点的链路情况，以及链路上的连接数量。（将来会扩展更多的信息，例如流量等...
+> `可选` sankey chart是braid提供的一种查看链路情况的web服务，它可以用来实时观察在集群中各个节点的链路情况，以及链路上的连接数量。（将来会扩展更多的信息，例如流量等...
 
 > sankey 服务依赖于 link-cache 插件，只有当插件被注册到braid时，sankey才能提供正常服务。
 
@@ -65,7 +67,7 @@ $ docker run -d -p 8888:8888/tcp braidgo/sankey:latest \
 ```
 
 ### Redis
-> `（可选` link-cache 插件#linkerredis# 依赖redis来实现链路缓存
+> `可选` link-cache 插件#linkerredis# 依赖redis来实现链路缓存
 
 ```shell
 $ docker pull redis:latest
