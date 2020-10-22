@@ -9,21 +9,22 @@ $ go mod init hello_braid
 $ go get github.com/pojol/braid@v1.1.13
 ```
 
-> add Dockerfile `Dockerfile`
+> 添加 `Dockerfile`
 ```Dockerfile
-
+# 获取 alpine 镜像作为基础镜像（注这个镜像不能使用cgo，需要在编译时指定`CGO_ENABLED=0`
 FROM alpine
 
-COPY ./hello_linux /tmp/app/
+COPY ./hello_braid /tmp/app/
 
 WORKDIR /tmp/app
 
+# 添加标签用于服务发现
 ENV SERVICE_TAGS=braid,hello
 ENV SERVICE_14222_NAME=hello
 
 EXPOSE 14222
 
-ENTRYPOINT ./hello_linux $0 $@
+ENTRYPOINT ./hello_braid $0 $@
 
 ```
 > main.go
