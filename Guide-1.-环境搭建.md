@@ -84,7 +84,7 @@ $ docker run -d -p 8888:8888/tcp braidgo/sankey:latest \
 > `可选` link-cache 插件#linkerredis# 依赖redis来实现链路缓存
 
 ```shell
-$ docker pull redis:latest
+$ docker pull redis:5.0.4
 
-$ docker run -p 6379:6379 -v $PWD/data:/data -d redis:latest redis-server --appendonly yes
+$ docker run -p 6379:6379 -v $PWD/data:/data -d redis:5.0.4 redis-server --appendonly yes
 ```
