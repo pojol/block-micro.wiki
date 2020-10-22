@@ -19,7 +19,7 @@ $ docker run \
 
 
 ### Registerator
-> 容器发现服务，braid依赖registerator来将docker注册到consul。
+> 容器发现服务，Registerator用于将docker注册到consul。
 
 ```shell
 $ docker pull registrator
