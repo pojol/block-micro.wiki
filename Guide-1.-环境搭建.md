@@ -24,13 +24,14 @@ $ docker run \
 ```shell
 $ docker pull registrator
 
+# 注 172.17.0.1 是本机的docker0网关地址
 $ docker run -d \
    --name=registrator \
    --volume=/var/run/docker.sock:/tmp/docker.sock \
    gliderlabs/registrator:latest \
        --internal=false \
        --ip=172.17.0.1 \
-     consul://172.17.0.1:8900
+     consul://172.17.0.1:8500
 ```
 
 ### NSQ
