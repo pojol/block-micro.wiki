@@ -1,5 +1,7 @@
 ### Docker
-> braid需要在docker中运行#容器发现#
+> braid需要在docker中运行#容器发现#，用户可以按所需的系统来安装Docker。版本`v1.13.1+`
+
+> 为了方便，后续的外部依赖都是使用docker的方式进行安装（如下⬇️
 
 ### Consul
 > 在非`k8s`环境下，braid默认使用consul实现 `服务发现` `选举` 功能。
@@ -66,4 +68,7 @@ $ docker run -d -p 8888:8888/tcp braidgo/sankey:latest \
 > `（可选` link-cache 插件#linkerredis# 依赖redis来实现链路缓存
 
 ```shell
+$ docker pull redis:latest
+
+$ docker run -p 6379:6379 -v $PWD/data:/data -d redis:latest redis-server --appendonly yes
 ```
