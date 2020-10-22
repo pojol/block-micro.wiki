@@ -49,6 +49,7 @@ $ docker run -d \
 
 ### Sankey
 > `（可选` sankey chart是braid提供的一种查看链路情况的web服务，它可以用来实时观察在集群中各个节点的链路情况，以及链路上的连接数量。（将来会扩展更多的信息，例如流量等...
+
 > sankey 服务依赖于 link-cache 插件，只有当插件被注册到braid时，sankey才能提供正常服务。
 
 ```shell
