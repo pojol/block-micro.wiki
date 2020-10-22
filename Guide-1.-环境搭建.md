@@ -36,6 +36,16 @@ $ docker run -d \
 ### NSQ
 > `可选` nsq服务于braid中 mailbox.clusterPub & mailbox.clusterSub ,它主要用于跨进程的消息发布和订阅。
 
+```shell
+$ docker pull nsqio/nsqd
+# nsqlookup
+$ docker run --name lookupd -p 4160:4160 -p 4161:4161 -d nsqio/nsq /nsqlookupd
+# nsqd
+$ docker run --name nsqd -p 4150:4150 -p 4151:4151 -d nsqio/nsq /nsqd --broadcast-address=127.0.0.1 --lookupd-tcp-address=127.0.0.1:4160
+# admin
+$ docker run -d --name nsqadmin -p 4171:4171 nsqio/nsq /nsqadmin --lookupd-http-address=127.0.0.1:4161
+```
+
 ### Jaeger
 > `可选`braid默认实现的Tracer依赖jaegertracing，如果需要在运行时打开tracer则需要进行安装。
 
