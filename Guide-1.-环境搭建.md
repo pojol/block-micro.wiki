@@ -15,6 +15,23 @@ $ docker run \
    consul agent -server -ui -node=s_1 -bootstrap-expect=1 -client=0.0.0.0
 ```
 
+
+### Registerator
+> 容器发现服务，braid依赖registerator来将docker注册到consul。
+
+```shell
+$ docker pull registrator
+
+$ docker run -d \
+   --name=registrator \
+   --volume=/var/run/docker.sock:/tmp/docker.sock \
+   gliderlabs/registrator:latest \
+       --internal=false \
+       --ip=172.17.0.1 \
+     consul://172.17.0.1:8900
+```
+
+
 ### Jaeger
 > `（可选`braid默认实现的Tracer依赖jaegertracing，如果需要在运行时打开tracer则需要进行安装。
 
@@ -30,21 +47,6 @@ $ docker run --rm -d \
    -p 6831:6831/udp \
    -p 6832:6832/udp \
    jaegertracing/all-in-one:1.17.1
-```
-
-### Registerator
-> 容器发现服务，braid依赖registerator来将docker注册到consul。
-
-```shell
-$ docker pull registrator
-
-$ docker run -d \
-   --name=registrator \
-   --volume=/var/run/docker.sock:/tmp/docker.sock \
-   gliderlabs/registrator:latest \
-       --internal=false \
-       --ip=172.17.0.1 \
-     consul://172.17.0.1:8900
 ```
 
 ### Sankey
