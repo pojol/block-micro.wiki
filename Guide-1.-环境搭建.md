@@ -61,3 +61,7 @@ $ docker run -d -p 8888:8888/tcp braidgo/sankey:latest \
 ```
 
 ### Redis
+> `（可选` link-cache 插件#linkerredis# 依赖redis来实现链路缓存
+
+```shell
+```
