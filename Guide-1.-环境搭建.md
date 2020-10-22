@@ -50,4 +50,12 @@ $ docker run -d \
 ### Sankey
 > sankey chart是braid提供的一种查看链路情况的web服务，它可以用来实时观察在集群中各个节点的链路情况，以及链路上的连接数量。（将来会扩展更多的信息，例如流量等...
 
+```shell
+$ docker pull braidgo/sankey:latest
+
+$ docker run -d -p 8888:8888/tcp braidgo/sankey:latest \
+    -consul http://172.17.0.1:8900 \
+    -redis redis://172.17.0.1:6379/0
+```
+
 ### Redis
