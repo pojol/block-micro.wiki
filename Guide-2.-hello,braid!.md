@@ -1,16 +1,3 @@
-
-## gateway
-> 中间加一层网关，否则直接req/res没有参考意义
-```shell
-# 拉取网关服务 源码地址https://github.com/pojol/braid-gateway
-$ docker pull braidgo/gateway
-
-$ docker run -d  -p 21202:1202/tcp -p 6060:6060/tcp braidgo/gateway:latest \
-    -consul http://172.17.0.1:8900 \
-    -jaeger http://172.17.0.1:14268/api/traces
-```
-
-
 ## hello_service
 > 初始化工程
 ```shell
