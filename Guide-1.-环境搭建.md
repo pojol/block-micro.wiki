@@ -10,13 +10,13 @@ $ docker pull consul:1.6.2
 # 这里为了方便测试所以只启动单个server，正式环境请按需求正确部署。
 $ docker run \
    -d \
-   -p 8900:8500 \
+   -p 8900:8900 \
    --name=consul_s_1 \
    consul agent -server -ui -node=s_1 -bootstrap-expect=1 -client=0.0.0.0
 ```
 
 ### Jaeger
-> （可选，braid默认实现的Tracer依赖jaegertracing，如果需要在运行时打开tracer则需要进行安装。
+> `（可选`braid默认实现的Tracer依赖jaegertracing，如果需要在运行时打开tracer则需要进行安装。
 
 ```shell
 $ docker pull jaegertracing/all-in-one:1.17.1
@@ -33,7 +33,21 @@ $ docker run --rm -d \
 ```
 
 ### Registerator
+> 容器发现服务，braid依赖registerator来将docker注册到consul。
+
+```shell
+$ docker pull registrator
+
+$ docker run -d \
+   --name=registrator \
+   --volume=/var/run/docker.sock:/tmp/docker.sock \
+   gliderlabs/registrator:latest \
+       --internal=false \
+       --ip=172.17.0.1 \
+     consul://172.17.0.1:8900
+```
 
 ### Sankey
+> sankey chart是braid提供的一种查看链路情况的web服务，它可以用来实时观察在集群中各个节点的链路情况，以及链路上的连接数量。（将来会扩展更多的信息，例如流量等...
 
 ### Redis
