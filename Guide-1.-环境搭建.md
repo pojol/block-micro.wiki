@@ -1,5 +1,5 @@
 ### Docker
-> braid需要在docker中运行#容器发现# ，在测试环境中使用的docker版本号是`v1.13.1`
+> braid需要在docker中运行#容器发现#
 
 ### Consul
 > 在非`k8s`环境下，braid默认使用consul实现 `服务发现` `选举` 功能。
