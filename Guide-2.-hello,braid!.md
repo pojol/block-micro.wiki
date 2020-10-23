@@ -86,14 +86,13 @@ $ docker build -t hello .
 $ docker run -d -p 1401:14222/tcp hello:latest
 ```
 
+> 没有错的话，这个时候在consul中已经能看到刚刚运行的服务了
+
+[![image.png](https://i.postimg.cc/jjjkf4xc/image.png)](https://postimg.cc/ZW1ct3yv)
+
 ## Client
 ```shell
 # 模拟一次客户端请求
-curl -H "Content-Type:application/json" -H "Data_Type:msg" -X POST --data '{"Msg":"hello"}' http://127.0.0.1:21202/v1/hello/sayhi
-
-# {"Msg":"braid!"}
+$ curl -H "Content-Type:application/json" -H "Data_Type:msg" -X POST --data '{"Msg":"hello"}' http://127.0.0.1:14001/gate/hello
+# {"Msg":"braid"}
 ```
-
-> tracing `http://localhost:16686/search`
-
-[![image.png](https://i.postimg.cc/HncWcXnk/image.png)](https://postimg.cc/wRzYntDC)
