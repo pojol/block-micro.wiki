@@ -109,6 +109,7 @@ $ curl -H "Content-Type:application/json" -H "Data_Type:msg" -X POST --data '{"M
 ```go
 // 添加在 braid.run() 之前
 
+// 添加一个共享型的 consumer ，此类订阅者都能接受到一份`拷贝`消息。
 consumer, _ := braid.Mailbox().ProcSub(elector.StateChange).AddShared()
 consumer.OnArrived(func(msg *mailbox.Message) error {
 
@@ -120,7 +121,7 @@ consumer.OnArrived(func(msg *mailbox.Message) error {
 ```
 
 ```shell
+current service state => elector_slave    # 循环竞争master
 current service state => elector_slave
-current service state => elector_slave
-current service state => elector_master
+current service state => elector_master   # 成功成为master
 ```
