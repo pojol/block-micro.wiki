@@ -102,3 +102,25 @@ $ curl -H "Content-Type:application/json" -H "Data_Type:msg" -X POST --data '{"M
 > 🌟 虽然这里 pingpong 测试成功了，但其实走的还是 echo http 的业务逻辑，并没有真正使用到barid。
 
 > 您可以接着往下看`多链路`的Guide来看到更多的 braid 使用方式，也可以在这个 hello_braid 的sample里 实验下braid 在单服务中可以使用到的功能。
+
+### Elector
+> 使用elector服务，通过mailbox来订阅elector消息（进程内异步，底层采用的是channel所以这里不需要考虑锁）
+
+```go
+// 添加在 braid.run() 之前
+
+consumer, _ := braid.Mailbox().ProcSub(elector.StateChange).AddShared()
+consumer.OnArrived(func(msg *mailbox.Message) error {
+
+	sc := elector.DecodeStateChangeMsg(msg)
+	fmt.Println("current service state =>", sc.State)
+
+	return nil
+})
+```
+
+```shell
+current service state => elector_slave
+current service state => elector_slave
+current service state => elector_master
+```
