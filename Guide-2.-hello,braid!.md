@@ -77,15 +77,13 @@ func main() {
 
 ```shell
 # 编译进程
-$ CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o braid_linux /helloPath/main.go
+$ CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o hello_braid main.go
 
 # 编译 docker
 $ docker build -t hello .
 
 # 运行 docker
-$ docker run -d -p 1401:14222/tcp hello:latest \
-    -consul http://172.17.0.1:8900 \
-    -jaeger http://172.17.0.1:14268/api/traces
+$ docker run -d -p 1401:14222/tcp hello:latest
 ```
 
 ## Client
