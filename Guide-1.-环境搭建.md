@@ -1,6 +1,13 @@
 ### Docker
 > braid需要在docker中运行，用户可以按所需的系统来安装Docker。版本`v1.13.1+`
 
+* Consul (必选
+* Registerator (必选
+* NSQ (可选
+* Jaeger (可选
+* Redis (可选
+* Sankey (可选
+
 > 为了方便，后续的外部依赖都是使用docker的方式进行安装（如下⬇️
 
 ### Consul
