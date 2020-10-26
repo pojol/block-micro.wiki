@@ -27,6 +27,8 @@ ENV GOTRACEBACK=crash   # 开启crash，用于收集core（可选
 #### mail
 > 邮件服务节点
 
+***
+
 #### Bot
 > 机器人服务,用于模拟用户行为,基于[httpbot](https://github.com/pojol/httpbot)
 
