@@ -15,7 +15,7 @@ b.RegistPlugin(
 
 #### 释放
 
-> link-cache 会自动进行链路查找，链接操作，以及当某些业务节点宕机后，进行自动释放。`注` 但是`Unlink`操作是需要用户维护的
+> link-cache 会自动进行链路查找，链接操作，以及当某些业务节点宕机后，进行自动释放。`注` 但是单个链接的`Unlink`操作是需要业务层维护的
 
 ```go
 braid.Mailbox().ClusterPub(linkerredis.LinkerTopicUnlink, &mailbox.Message{ Body: []byte(token) })
