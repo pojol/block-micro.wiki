@@ -119,7 +119,7 @@ $ curl -H "Content-Type:application/json" -H "Data_Type:msg" -X POST --data '{"M
 
 > 您可以接着往下看`多链路`的Guide来看到更多的 braid 使用方式，也可以在这个 hello_braid 的sample里 实验下braid 在单服务中也可以使用到的功能。
 
-### Elector
+* Elector
 > 使用elector服务，通过mailbox来订阅elector消息（进程内异步，底层采用的是channel所以这里不需要考虑锁）
 
 ```go
