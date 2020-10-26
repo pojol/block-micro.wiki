@@ -47,3 +47,10 @@ ENV GOTRACEBACK=crash   # 开启crash，用于收集core（可选
 ```shell
 ./bot -num 100 -lifetime 5 -increase true
 ```
+
+***
+
+> 在这个sample中，除了构建和路由部分的逻辑，我们主要使用了3种传输方式。
+* **POST** 外部到集群的普通http访问，这里也可以使用其他协议方式。
+* **Invoke** 内部节点之间的传输（默认使用grpc
+* **ClusterPub** 内部节点之间的消息发布&监听（默认使用nsq
