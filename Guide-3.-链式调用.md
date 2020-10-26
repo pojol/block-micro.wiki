@@ -10,6 +10,14 @@
 #### gate
 > 用于模拟入口节点，可以负责一些`鉴权`,`限流`,`路由` 等功能
 
+* Dockerfile
+``` shell
+ENV SERVICE_TAGS=braid,gateway   # 在consul中打tag，用于braid发现服务。
+ENV SERVICE_14001_NAME=gateway   # 明确定义服务名（否则registator会按自己规则生成
+#ENV SERVICE_6060_IGNORE=true    # 如果当前docker需要打开多个端口（例如这里需要打开采样，可以使用这种方式避免将第二个端口注册到consul
+ENV GOTRACEBACK=crash   # 开启crash，用于收集core（可选
+```
+
 #### base 
 > 基础服务节点（假设用户量级少的话，这里可以聚合大部分业务逻辑。
 
