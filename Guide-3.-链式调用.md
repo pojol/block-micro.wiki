@@ -3,9 +3,16 @@
 
 > 3个api `外部`login/guest & base/rename , `内部` mail/send
 
+* 样例
+* 服务节点
+* 机器人
+
 [![image.png](https://i.postimg.cc/HxNhsbPB/image.png)](https://postimg.cc/BLxgmP3K)
 
-在[BraidSample](https://github.com/pojol/braid-sample)，有一份完整的样例。
+#### 样例
+> 在[BraidSample](https://github.com/pojol/braid-sample)，有一份完整的样例。
+
+## 服务节点
 
 #### gate
 > 用于模拟入口节点，可以负责一些`鉴权`,`限流`,`路由` 等功能
