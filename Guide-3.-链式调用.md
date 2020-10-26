@@ -10,7 +10,7 @@
 #### gate
 > 用于模拟入口节点，可以负责一些`鉴权`,`限流`,`路由` 等功能
 
-* Dockerfile
+* Dockerfile (gate/bin/Dockerfile
 ``` shell
 ENV SERVICE_TAGS=braid,gateway   # 在consul中打tag，用于braid发现服务。
 ENV SERVICE_14001_NAME=gateway   # 明确定义服务名（否则registator会按自己规则生成
@@ -26,3 +26,22 @@ ENV GOTRACEBACK=crash   # 开启crash，用于收集core（可选
 
 #### mail
 > 邮件服务节点
+
+#### Bot
+> 机器人服务,用于模拟用户行为,基于[httpbot](https://github.com/pojol/httpbot)
+
+> 机器人目前拥有两种模式（并发执行，累增执行
+* 并发执行
+
+```shell
+./bot -num 1000
+```
+
+* 累增执行
+ * -num 100 每秒添加100个机器人
+ * -lifetime 5 生命周期=5秒
+ * -increase true 开启累增模式
+
+```shell
+./bot -num 100 -lifetime 5 -increase true
+```
