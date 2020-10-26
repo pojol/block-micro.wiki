@@ -1,6 +1,14 @@
 ## hello_service
 > 初始化工程 `go version go1.13.3 darwin/amd64`
 
+
+* 搭建环境
+* Dockerfile
+* 示例代码
+* 编译&运行
+* 延展
+
+
 ```shell
 $ make hello_braid
 $ cd hello_braid
