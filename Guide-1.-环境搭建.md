@@ -1,6 +1,7 @@
 ### Docker
 > braid需要在docker中运行，用户可以按所需的系统来安装Docker。版本`v1.13.1+`
 
+
 * Consul (必选
 * Registerator (必选
 * NSQ (可选
@@ -10,7 +11,7 @@
 
 ***
 
-> 为了方便，后续的外部依赖都是使用docker的方式进行安装（如下⬇️
+> 为了方便，后续的外部依赖都是使用Docker的方式进行安装（如下⬇️
 
 ### Consul
 > 在非`k8s`环境下，braid默认使用consul实现 `服务发现` `选举` 功能。
