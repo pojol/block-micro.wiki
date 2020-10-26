@@ -8,6 +8,7 @@
 * 编译&运行
 * 延展
 
+#### 搭建环境
 
 ```shell
 $ make hello_braid
@@ -16,6 +17,8 @@ $ vim main.go `:wq`
 $ go mod init hello_braid
 $ go get github.com/pojol/braid@v1.2.2
 ```
+
+#### Dockerfile
 
 > 添加 `Dockerfile`
 ```Dockerfile
@@ -33,8 +36,10 @@ ENV SERVICE_14222_NAME=hello
 EXPOSE 14222
 
 ENTRYPOINT ./hello_braid $0 $@
-
 ```
+
+#### 示例代码
+
 > main.go
 ```go
 func main() {
@@ -83,6 +88,8 @@ func main() {
 
 ```
 
+#### 编译&运行
+
 ```shell
 # 编译进程
 $ CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o hello_braid main.go
@@ -106,7 +113,7 @@ $ curl -H "Content-Type:application/json" -H "Data_Type:msg" -X POST --data '{"M
 ```
 
 ---
-## 延展内容
+#### 延展内容
 
 > 🌟 虽然这里 pingpong 测试成功了，但其实走的还是 echo http 的业务逻辑，并没有真正使用到barid。
 
