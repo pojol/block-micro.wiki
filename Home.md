@@ -6,6 +6,6 @@ Welcome to the braid wiki!
 |[Guide 2. hello,braid!](https://github.com/pojol/braid/wiki/Guide-2.-hello,braid!)|✔|
 |[Guide 3. 链式调用](https://github.com/pojol/braid/wiki/Guide-3.-%E9%93%BE%E5%BC%8F%E8%B0%83%E7%94%A8)|✔|
 |[Guide 4. 使用Link cahe](https://github.com/pojol/braid/wiki/Guide-4.-%E4%BD%BF%E7%94%A8Link-cahe)|✔|
-|Guide 5. 使用Sankey图，分析braid的链路情况。|✘|
+|[Guide 5. 使用Sankey图，分析braid的链路情况](https://github.com/pojol/braid/wiki/Guide-5.-%E4%BD%BF%E7%94%A8Sankey%E5%9B%BE%EF%BC%8C%E5%88%86%E6%9E%90braid%E7%9A%84%E9%93%BE%E8%B7%AF%E6%83%85%E5%86%B5%E3%80%82)|✘|
 |Guide 6. 负载均衡|✘|
 |Guide 7. 使用Tracer|✘|
