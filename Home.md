@@ -1,4 +1,5 @@
-Welcome to the braid wiki!
+## Welcome to the braid wiki!
+> braid 是一个轻量的微服务框架，致力于用更少的代码，更易懂的逻辑，和简单的模型构建微服务架构。
 
 |Guide|Status|
 |-|-|
