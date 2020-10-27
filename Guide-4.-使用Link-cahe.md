@@ -1,6 +1,8 @@
 ### 使用Link-cache
 > link-cache 是braid中的链路缓存系统，默认提供linkerredis插件实现。用户可以在这个系统的支撑下进行一些业务逻辑上的优化，例如实现本地缓存。
 
+> `注` 使用link-cache，需要依赖redis
+
 * 使用
 * 释放
 * 宕机处理
