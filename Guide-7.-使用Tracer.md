@@ -20,3 +20,12 @@ b.RegistPlugin(braid.JaegerTracing(tracer.WithHTTP(jaegerAddr), tracer.WithProba
 
 #### 采样率
 > 通过 WithProbabilistic 可以设置tracer的采样率
+
+
+#### 慢日志
+* **WithSlowRequest** 设置整个链路的慢请求时间阀值(ms
+* **WithSlowSpan** 设置单个调用的请求时间阀值(ms
+
+> `注` 这里两项参数输出的慢日志，可以采用类似elk这类日志收集工具获取，通过日志中的requestid可以在jaeger ui 中定位到具体的链路。
+
+> `注` 这两项日志将不受`采样率`影响，一旦确定必然会输出出来。
