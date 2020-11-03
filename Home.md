@@ -1,6 +1,8 @@
 ## Welcome to the braid wiki!
 > braid 是一个轻量的微服务框架，致力于用更少的代码，更易懂的逻辑，和简单的模型构建微服务架构。
 
+> 基于 `v1.2.4` 编写
+
 * [Guide 1. 环境搭建](https://github.com/pojol/braid/wiki/Guide-1.-%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA)
 * [Guide 2. hello,braid!](https://github.com/pojol/braid/wiki/Guide-2.-hello,braid!)
 * [Guide 3. 链式调用](https://github.com/pojol/braid/wiki/Guide-3.-%E9%93%BE%E5%BC%8F%E8%B0%83%E7%94%A8)
