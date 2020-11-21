@@ -32,7 +32,7 @@ $ docker run \
 > 容器发现服务，Registerator用于将docker注册到consul。
 
 ```shell
-$ docker pull registrator
+$ docker pull gliderlabs/registrator:latest
 
 # 注 172.17.0.1 是本机的docker0网关地址
 $ docker run -d \
