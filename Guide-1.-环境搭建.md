@@ -48,7 +48,7 @@ $ docker run -d \
 > `可选` nsq服务于braid中 mailbox.clusterPub & mailbox.clusterSub ,它主要用于跨进程的消息发布和订阅。
 
 ```shell
-$ docker pull nsqio/nsqd
+$ docker pull nsqio/nsq:v1.2.0
 
 # 注 --broadcast-address=172.17.0.1 提供外部访问的地址
 
