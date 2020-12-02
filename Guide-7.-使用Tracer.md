@@ -11,7 +11,12 @@
 > 需要将插件注册到braid
 ```go
 b, _ := braid.New("")
-b.RegistPlugin(braid.JaegerTracing(tracer.WithHTTP(jaegerAddr), tracer.WithProbabilistic(0.01)))
+b.RegistPlugin(
+   braid.Tracing(
+      jaegertracing.Name,
+      jaegertracing.WithHTTP(jaegerAddr),
+      jaegertracing.WithProbabilistic(0.1),
+))
 ```
 
 > 图示 `注`不用看里面的耗时～
