@@ -24,7 +24,7 @@ $ docker run \
    -d \
    -p 8500:8500 \
    --name=consul_s_1 \
-   consul agent -server -ui -node=s_1 -bootstrap-expect=1 -client=0.0.0.0
+   consul:1.6.2 agent -server -ui -node=s_1 -bootstrap-expect=1 -client=0.0.0.0
 ```
 
 
