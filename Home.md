@@ -12,5 +12,5 @@
 |[5. 使用Sankey图，分析braid的链路情况](https://github.com/pojol/braid/wiki/Guide-5.-%E4%BD%BF%E7%94%A8Sankey%E5%9B%BE%EF%BC%8C%E5%88%86%E6%9E%90braid%E7%9A%84%E9%93%BE%E8%B7%AF%E6%83%85%E5%86%B5%E3%80%82)|✔|
 |[6. 负载均衡](https://github.com/pojol/braid/wiki/Guide-6.-%E8%B4%9F%E8%BD%BD%E5%9D%87%E8%A1%A1)|✔|
 |[7. 使用Tracer](https://github.com/pojol/braid/wiki/Guide-7.-%E4%BD%BF%E7%94%A8Tracer)|✔|
-|[8. Docker swarm](https://github.com/pojol/braid-go/wiki/Guide-8.-%E5%9C%A8%E5%A4%9A%E5%8F%B0%E7%89%A9%E7%90%86%E6%9C%BA%E9%83%A8%E7%BD%B2)|✘|
+|[8. Docker swarm](https://github.com/pojol/braid-go/wiki/Guide-8.-docker-swarm)|✘|
 |[9. CI & CD](https://github.com/pojol/braid-go/wiki/Guide-9.-CI-&-CD)|✘|
